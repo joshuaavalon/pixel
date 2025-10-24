@@ -1,5 +1,5 @@
 import { userContextSymbol } from "./symbol.js";
-import type { User } from "@prisma/client";
+import type { User } from "@pixel/plugin-database/prisma";
 import type { FastifyRequest } from "fastify";
 
 export async function getUser(this: FastifyRequest): Promise<User | null> {

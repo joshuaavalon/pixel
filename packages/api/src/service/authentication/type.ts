@@ -1,1 +1,1 @@
-import { } from "@prisma/client";
+import { } from "@pixel/plugin-database/prisma";

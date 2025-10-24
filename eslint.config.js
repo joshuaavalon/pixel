@@ -5,7 +5,7 @@ import typescript from "typescript-eslint";
 
 
 export default [
-  { ignores: ["**/node_modules", "**/dist", "**/fastify-swagger"] },
+  { ignores: ["**/node_modules", "**/dist", "**/fastify-swagger", "**/prisma"] },
   {
     ...jsConfig,
     files: ["**/*.js", "**/*.mjs", "**/*.cjs"],

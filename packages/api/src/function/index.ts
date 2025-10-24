@@ -1,7 +1,7 @@
 import { getAbility } from "./get-ability.js";
 import { getUser } from "./get-user.js";
 import { userContextSymbol } from "./symbol.js";
-import type { User } from "@prisma/client";
+import type { User } from "@pixel/plugin-database/prisma";
 import type { FastifyInstance } from "fastify";
 import type { Ability } from "#service/ability";
 

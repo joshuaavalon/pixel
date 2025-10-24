@@ -1,8 +1,10 @@
 import { AbilityBuilder } from "@casl/ability";
-import { createPrismaAbility } from "@casl/prisma";
+import { createAbilityFactory } from "@casl/prisma/runtime";
 import { adminRole, userRole } from "./role.js";
-import type { User } from "@prisma/client";
-import type { Ability } from "./type.js";
+import type { User } from "@pixel/plugin-database/prisma";
+import type { Ability, ModelName, PrismaQuery } from "./type.js";
+
+const createPrismaAbility = createAbilityFactory<ModelName, PrismaQuery>();
 
 export class AbilityService {
   public async defineAbility(user: User | null): Promise<Ability> {

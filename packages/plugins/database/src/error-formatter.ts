@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "#prisma";
 import type { ErrorFormatter } from "@pixel/plugin-error";
 
 export const errorFormatter: ErrorFormatter = async function (err) {
@@ -21,6 +21,17 @@ export const errorFormatter: ErrorFormatter = async function (err) {
           success: false
         };
       }
+      if (err.meta?.driverAdapterError) {
+        return {
+          code: "InvalidValue",
+          data: {
+            fieldErrors: [], // TODO
+            message: "Value(s) does not match JSON schema."
+          },
+          status: 422,
+          success: false
+        };
+      }
       return {
         code: "InvalidValue",
         data: { message: "Value(s) does not match JSON schema." },
@@ -31,7 +42,10 @@ export const errorFormatter: ErrorFormatter = async function (err) {
     case "P2025":
       return {
         code: "InvalidValue",
-        data: { message: "Reference id(s) not found" },
+        data: {
+          fieldErrors: [],
+          message: "Reference id(s) not found"
+        },
         status: 422,
         success: false
       };

@@ -4,19 +4,15 @@ datasource db {
 }
 
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["relationJoins", "nativeDistinct"]
+  provider               = "prisma-client"
+  previewFeatures        = ["relationJoins", "nativeDistinct"]
+  output                 = "../packages/plugins/database/src/prisma"
+  engineType             = "client"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
 }
-
-// generator client {
-//   provider               = "prisma-client"
-//   previewFeatures        = ["relationJoins", "nativeDistinct"]
-//   output                 = "../node_modules/.prisma/client"
-//   runtime                = "nodejs"
-//   moduleFormat           = "esm"
-//   generatedFileExtension = "ts"
-//   importFileExtension    = "js"
-// }
 
 model User {
   id           String      @id @default(uuid())

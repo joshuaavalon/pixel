@@ -1,6 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaBetterSQLite3 } from "@prisma/adapter-better-sqlite3";
 import fp from "fastify-plugin";
 import { errorFormatter } from "./error-formatter.js";
+import { PrismaClient } from "./prisma/client.js";
 
 export type DatabasePluginOptions = {
   /**
@@ -13,8 +14,9 @@ export type DatabasePluginOptions = {
 export default fp<DatabasePluginOptions>(
   async (app, opts) => {
     const { url } = opts;
+    const adapter = new PrismaBetterSQLite3({ url });
     const db = new PrismaClient({
-      datasourceUrl: url,
+      adapter,
       log: [
         { emit: "event", level: "query" },
         { emit: "event", level: "info" },

@@ -77,7 +77,6 @@
     "typebox": "^1.0.41"
   },
   "devDependencies": {
-    "@prisma/client": "^6.17.1",
     "@types/config": "^3.3.5",
     "@types/luxon": "^3.7.1",
     "@types/set-cookie-parser": "^2.4.10",

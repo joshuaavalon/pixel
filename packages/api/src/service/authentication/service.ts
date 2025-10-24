@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 import { DateTime } from "luxon";
-import type { User } from "@prisma/client";
+import type { User } from "@pixel/plugin-database/prisma";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { DurationLikeObject } from "luxon";
 import type { StaticDecode } from "typebox";
