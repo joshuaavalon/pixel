@@ -11,11 +11,7 @@ function overwriteGlobalErrorSchemas(globalSchemas: Record<string, TSchema[]>, r
           const schema = schemas[0] ?? Type.Object({});
           return [key, schema];
         }
-        return [key, Type.Union(schemas, {
-          // TODO
-          // description: schemas.map(schema => schema.description ?? "Default Response").join(" / "),
-          // title: schemas.map(schema => schema.title ?? "Default Response").join(" / ")
-        })];
+        return [key, Type.Union(schemas)];
       })),
     ...routeSchemas
   };
@@ -38,11 +34,7 @@ function mergeGlobalErrorSchemas(globalSchemas: Record<string, TSchema[]>, route
       resultSchemas[key] = schema;
       continue;
     }
-    resultSchemas[key] = Type.Union(globalSchema, {
-      // TODO
-      // description: globalSchema.map(schema => schema.description ?? "Default Response").join(" / "),
-      // title: globalSchema.map(schema => schema.title ?? "Default Response").join(" / ")
-    });
+    resultSchemas[key] = Type.Union(globalSchema);
   }
   return resultSchemas;
 }
