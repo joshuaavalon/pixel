@@ -1,0 +1,19 @@
+database:
+  url: PIXEL__DATABASE_URL
+
+logging:
+  format: PIXEL__LOGGING_FORMAT
+  level: PIXEL__LOGGING_LEVEL
+
+network:
+  ipHeader: PIXEL__NETWORK_IP_HEADER
+  port:
+    __name: PIXEL__NETWORK_PORT
+    __format: number
+  trustProxy:
+    __name: PIXEL__NETWORK_TRUST_PROXY
+    __format: boolean
+
+session:
+  salt: PIXEL__SESSION_SALT
+  secret: PIXEL__SESSION_SECRET

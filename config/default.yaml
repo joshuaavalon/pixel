@@ -1,0 +1,15 @@
+database:
+  url: file:./dev.db
+
+logging:
+  format: pretty
+  level: warn
+
+network:
+  ipHeader: x-forwarded-for
+  port: 8080
+  trustProxy: false
+
+session:
+  salt: ""
+  secret: ""

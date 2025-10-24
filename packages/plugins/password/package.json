@@ -1,0 +1,33 @@
+{
+  "name": "@pixel/plugin-password",
+  "version": "1.0.0",
+  "description": "Plugin for hashing password",
+  "type": "module",
+  "private": true,
+  "scripts": {},
+  "author": "Joshua Avalon",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joshuaavalon/pixel.git",
+    "directory": "packages/plugins/password"
+  },
+  "bugs": {
+    "url": "https://github.com/joshuaavalon/pixel/issues"
+  },
+  "homepage": "https://github.com/joshuaavalon/pixel#readme",
+  "imports": {},
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@prisma/client": "^6.17.1",
+    "fastify-plugin": "^5.1.0",
+    "sodium-native": "^4.3.3"
+  },
+  "devDependencies": {
+    "@types/sodium-native": "^2.3.9"
+  }
+}

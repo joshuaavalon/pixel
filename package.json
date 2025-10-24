@@ -1,0 +1,47 @@
+{
+  "name": "@pixel/pixel",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "prebuild": "rimraf --glob packages/*/dist packages/*/tsconfig.tsbuildinfo packages/plugins/*/dist packages/plugins/*/tsconfig.tsbuildinfo",
+    "build": "tsc --build ./packages/tsconfig.json",
+    "pretest": "npm run db:reset",
+    "test": "node --env-file-if-exists=.env --experimental-test-coverage --test \"./packages/**/dist/**/__tests__/*.{spec,test}.js\"",
+    "pretest:skip": "npm run db:reset",
+    "test:skip": "node --env-file-if-exists=.env --experimental-test-coverage --test-skip-pattern \"S3Storage\" --test \"./packages/**/dist/**/__tests__/*.{spec,test}.js\"",
+    "start": "node --env-file-if-exists=.env index.js",
+    "preexport:json-schema": "npm run build",
+    "export:json-schema": "node dist/config/export.js",
+    "lint": "eslint",
+    "db:dev": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:generate": "prisma generate --no-hints",
+    "db:studio": "prisma studio",
+    "db:reset": "prisma migrate reset --force --skip-generate"
+  },
+  "author": "Joshua Avalon",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joshuaavalon/pixel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/joshuaavalon/pixel/issues"
+  },
+  "homepage": "https://github.com/joshuaavalon/pixel#readme",
+  "workspaces": [
+    "packages/*",
+    "packages/plugins/*"
+  ],
+  "devDependencies": {
+    "@joshuaavalon/eslint-config-typescript": "^10.0.0",
+    "@types/node": "^24.9.1",
+    "eslint": "^9.38.0",
+    "globals": "^16.4.0",
+    "prisma": "^6.17.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.3"
+  }
+}

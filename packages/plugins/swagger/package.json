@@ -1,0 +1,34 @@
+{
+  "name": "@pixel/plugin-swagger",
+  "version": "1.0.0",
+  "description": "Plugin for swagger",
+  "type": "module",
+  "private": true,
+  "scripts": {},
+  "author": "Joshua Avalon",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joshuaavalon/pixel.git",
+    "directory": "packages/plugins/swagger"
+  },
+  "bugs": {
+    "url": "https://github.com/joshuaavalon/pixel/issues"
+  },
+  "homepage": "https://github.com/joshuaavalon/pixel#readme",
+  "imports": {},
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@fastify/static": "^8.3.0",
+    "@fastify/swagger": "^9.5.2",
+    "fastify-plugin": "^5.1.0",
+    "redoc": "^2.5.2"
+  },
+  "devDependencies": {
+    "@pixel/plugin-error": "^1.0.0"
+  }
+}

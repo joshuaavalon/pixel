@@ -1,0 +1,20 @@
+{
+  "eslint.useFlatConfig": true,
+  "typescript.tsdk": "node_modules\\typescript\\lib",
+  "cSpell.words": [
+    "casl",
+    "MEMLIMIT",
+    "pixel",
+    "OPSLIMIT",
+    "pwhash",
+    "STRBYTES",
+    "toidentifier",
+    "typebox"
+  ],
+  "material-icon-theme.folders.associations": {
+    "route": "routes",
+    "swagger": "api",
+    "user-config": "config",
+    "ability": "policy"
+  }
+}

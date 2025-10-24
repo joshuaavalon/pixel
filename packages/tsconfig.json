@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig",
+  "references": [
+    { "path": "./api" },
+    { "path": "./plugins/database" },
+    { "path": "./plugins/error" },
+    { "path": "./plugins/password" },
+    { "path": "./plugins/schema" },
+    { "path": "./plugins/storage" },
+    { "path": "./plugins/swagger" }
+  ]
+}
